@@ -26,6 +26,8 @@ Additional prompt-only teaching cases: [model-independent directions](05-model-i
 
 [Commercial graphic craft, 3D & presenter fidelity](10-graphic-craft-3d-and-presenter.md) works the 6.8.0 studio craft layer (R56–R58, styles 37–41): sculpted 3D typography, floating studio levitation, presenter-led graphic hero with strict face likeness, depth-sandwich product poster and high-speed splash, complete with a real two-round R58 audit walkthrough. Ready-to-lint prompts in [`prompts/graphic-craft-3d-and-presenter.txt`](prompts/graphic-craft-3d-and-presenter.txt).
 
+[Face likeness + style reference fusion](11-face-likeness-and-style-transfer.md) proves multi-reference identity isolation (`R57`): preserving a supplied presenter's exact face (`Image 1`) inside a bold 3D graphic style reference (`Image 2` containing a different person), without blending faces. Prompt in [`prompts/face-likeness-and-style-transfer.txt`](prompts/face-likeness-and-style-transfer.txt).
+
 ## How each case is structured
 
 ```
