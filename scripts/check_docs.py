@@ -138,7 +138,7 @@ def check_version(root: Path, fm: dict[str, str], fails: list[str]) -> None:
         pj_ver = json.loads(plugin_json.read_text(encoding="utf-8")).get("version")
         if pj_ver and pj_ver != version:
             fails.append(f".claude-plugin/plugin.json says {pj_ver}, SKILL.md says {version}")
-    for readme in ("README.md", "README.en.md"):
+    for readme in ("README.md", "docs/README.pl.md"):
         path = root / readme
         if not path.exists():
             continue
