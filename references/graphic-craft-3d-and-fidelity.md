@@ -101,6 +101,15 @@ When a real presenter or founder photo is supplied (`Image A = exact presenter l
 - **Hands and gestures:** if hands appear (holding the product, pointing, gesturing), inspect every finger count and joint at 100% (`R30-anatomy`). When a gesture does not clarify the offer, crop cleanly at the chest.
 - **Authenticity boundary (R55):** never generate a fake "real customer" or fake "founder" from scratch and present them as real proof. Use the real person's reference photo, or clearly stage the visual as an illustrative campaign creative.
 
+### 5c · Combining a face photo with a style reference (Face + Style Fusion)
+When a user uploads **both** a face/presenter photo (`Image A`) and a style reference image (`Image B`) — or selects a strong graphic style such as 3D typography, cyberpunk/cobalt studio, editorial flash or comic/poster — image models frequently **blend the style reference's model face into the user's face** or over-stylize the skin until the person is unrecognizable. Prevent this with four mandatory rules:
+
+1. **Strict reference order & role isolation:** Always pass the **face reference first** (`Image A` / `Image 1`) and the **style reference second** (`Image B` / `Image 2`). State explicitly:
+   > `Image A = EXACT PRESENTER IDENTITY (preserve 100% of facial features, bone structure, eye shape/spacing, nose, lips, jawline, hairline, age and natural skin texture). Image B = VISUAL STYLE, COMPOSITION, COLOR PALETTE AND TYPOGRAPHY LAYOUT ONLY — strictly IGNORE and DO NOT copy, blend or average any face, hair or person from Image B.`
+2. **Visibility & framing floor:** Keep the presenter's face clearly visible, sharp, front-facing or 3/4 toward camera, occupying at least 20–35% of the frame height in presenter-led ads. Never cross the face with headlines, 3D letters, badges or foreground props.
+3. **Neutral face light, styled surroundings:** Apply the chosen style's palette, 3D typography, floating graphics and background geometry *around* the presenter, and confine strong brand colours to a **crisp rim light along hair and shoulders** while keeping the face itself lit by clean, neutral studio key light so likeness reads instantly.
+4. **Side-by-side likeness audit (`R57`, `R58`):** Before shipping, view the generated ad next to the original face photo at 100%. Ask: *"Would a friend or colleague recognize this exact person in 1 second?"* If the answer is anything short of an immediate yes, reject as `R57-likeness`, strengthen the facial anchor description (e.g. eye colour, facial hair, glasses, hair parting) and regenerate.
+
 ---
 
 ## 6 · Mandatory graphic audit criteria (R58)

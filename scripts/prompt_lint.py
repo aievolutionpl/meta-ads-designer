@@ -72,6 +72,20 @@ VISUAL_SLOP = [r"purple gradient", r"blue[- ]to[- ]purple", r"glassmorphism", r"
 VAGUE_TYPE = [r"\bmodern sans[- ]serif\b", r"\bclean font\b", r"\bnice font\b", r"\bstylish font\b", r"\belegant font\b"]
 EVIDENCE = [r"real customer", r"actual customer", r"testimonial", r"before[ /-]+(and[ -]+)?after",
             r"behind[- ]the[- ]scenes", r"making[- ]of", r"our (team|staff|employees)", r"user[- ]generated"]
+FACE_REF_CUE = re.compile(
+    r"\b(supplied|attached|uploaded|reference)\s+(founder|presenter|person|face|portrait|headshot)\b|"
+    r"\b(face|portrait|presenter)\s+reference\b",
+    re.I,
+)
+FACE_LOCK_CUE = re.compile(
+    r"preserve.*(face|facial|identity|likeness|bone structure)|exact facial|exact face|facial identity|likeness",
+    re.I,
+)
+STYLE_REF_CUE = re.compile(r"\bstyle\s+reference\b|\bImage\s+(B|2)\s*=.*\bstyle\b", re.I)
+STYLE_ISOLATION_CUE = re.compile(
+    r"style[, /a-z]*only|do not copy.*(face|person)|never copy.*(face|person)|not copy.*face|ignore.*face",
+    re.I,
+)
 
 
 @dataclass
@@ -157,6 +171,12 @@ def lint(prompt: str) -> list[Finding]:
         hits = mentions(prompt, pats)
         if hits:
             out.append(Finding(level, rule, f"{label}: " + ", ".join(hits)))
+
+    if FACE_REF_CUE.search(prompt):
+        if not FACE_LOCK_CUE.search(prompt):
+            out.append(Finding("WARN", "R57", "face/presenter reference mentioned without explicit facial likeness preservation lock"))
+        if STYLE_REF_CUE.search(prompt) and not STYLE_ISOLATION_CUE.search(prompt):
+            out.append(Finding("WARN", "R57", "face + style reference used together without explicit isolation (state 'style only — do not copy any face from style reference')"))
 
     if not RATIO.search(prompt):
         out.append(Finding("WARN", "R48", "no aspect ratio or size stated (feed default 4:5, Reels/Stories 9:16)"))

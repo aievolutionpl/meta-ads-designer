@@ -63,7 +63,8 @@ Design for machine remix (`R54`): Advantage+ may expand, re-text and animate the
 Never let a generated image pass as a record (`R55`): a generated customer, employee, event, place, before/after or making-of is not evidence. Build those from the user's real photos as references, or make the staging obvious, and disclose AI generation in the ad when a photorealistic scene could pass as authentic.
 
 Product & presenter fidelity in the prompt (`R03`, `R57`):
-- Supply the official logo, product photos and presenter portrait as reference images with named roles, and include an explicit preservation block locking exact silhouette, proportions, labels, facial bone structure, age, expression and natural skin texture (no waxy AI smoothing, no cutout halo, neutral key light on skin tones).
+- Supply the official logo, product photos and presenter portrait as reference images with named roles. When combining a **face/presenter photo** with a **style reference**, always pass the face photo first (`Image A = exact presenter face likeness`) and label the style reference second (`Image B = style, layout, palette and typography ONLY — never copy, blend or average any face from Image B`).
+- Include an explicit preservation block locking exact silhouette, proportions, labels, facial bone structure, eye spacing, hairline, age, expression and natural skin texture. Keep the face clearly visible and lit with neutral studio key light (zero waxy AI smoothing, zero cutout halo), applying the chosen style around the presenter.
 
 Text & 3D lettering in the generated image (`R50`, `R56`):
 - Quote every string exactly, in the ad's language with correct diacritics (`ą ć ę ł ń ó ś ź ż`), say "no other text", and give hierarchy, line breaks, typeface class/weight (or 3D material finish) and position.
