@@ -1,132 +1,138 @@
-![Meta Ads Designer v6.8 — profesjonalne reklamy social media: typografia 3D, floating, wierność produktu i prezentera, obowiązkowy audyt](assets/showcase/hero-pro-showcase.jpg)
+![Meta Ads Designer v6.8 — agency-grade social media ads: 3D typography, floating depth, product and presenter fidelity, mandatory audit](assets/showcase/hero-pro-showcase-en.jpg)
 
 # Meta Ads Designer
 
-### Od briefu do reklamy jak od profesjonalnego grafika — z obowiązkowym audytem.
+### From a brief to agency-grade social ads — with a mandatory audit on every render.
 
-Skill dla agentów AI, który zamienia brief w **reklamy social media o jakości topowego studia graficznego**: z precyzyjną typografią i polskimi znakami, rzeźbionymi napisami 3D, kompozycjami floating, świadomymi efektami graficznymi, wiernym odwzorowaniem produktu lub twarzy prezentera — oraz **obowiązkowym audytem każdej kreacji przed oddaniem**.
+An open-source AI agent skill that turns any product, brand or campaign brief into **studio-quality social media advertisements**: precision typography, sculpted 3D lettering, floating depth compositions, deliberate commercial effects, exact product or presenter face fidelity — and a **mandatory two-stage audit (`R58`) before delivery**.
 
-[English](README.en.md) · [Instrukcja skilla](SKILL.md) · [Szybki start](#szybki-start) · [Przykłady](examples/README.md)
+[Agent Instructions](SKILL.md) · [Paste-in Chat Core](core.md) · [Quick Start](#quick-start) · [Style Atlas (41)](references/style-atlas-2026.md) · [Examples](examples/README.md)
 
 ![Version](https://img.shields.io/badge/version-6.8.0-222222)
 ![License](https://img.shields.io/badge/license-MIT-222222)
+![Styles](https://img.shields.io/badge/styles-41_visual_languages-222222)
 ![Model independent](https://img.shields.io/badge/prompts-model_independent-222222)
 [![CI](https://github.com/aievolutionpl/meta-ads-designer/actions/workflows/ci.yml/badge.svg)](https://github.com/aievolutionpl/meta-ads-designer/actions/workflows/ci.yml)
 
-## Co robi ten skill
+---
 
-Pomaga agentowi myśleć i projektować jak **senior art director i grafik reklamowy**: ustala jedną główną myśl, dobiera jeden z **41 języków wizualnych**, precyzyjnie ustawia typografię (płaską lub 3D), warstwowanie głębi (floating, depth-sandwich, high-speed splash), światło studyjne i wierność referencji produktu lub prezentera — a po generacji **zawsze przeprowadza rygorystyczny audyt (R58)** i poprawia błędy przed dostarczeniem.
+## Why this exists
 
-Działa przy tworzeniu reklam Meta/Instagram/TikTok, posterów, kreacji personal-brand, packshotów produktowych i całych kampanii. Wiedza projektowa jest niezależna od modelu obrazu.
+Left to their defaults, image models produce recognizable AI slop: generic fonts, mangled logos, waxy AI faces, floating neon orbs, invented product details and text slapped on top of busy photos.
 
-## Zobacz, skąd bierze się efekt
+**Meta Ads Designer** teaches your AI agent (Claude Code, Codex, Cursor, Hermes, ChatGPT, Gemini) to direct like a **senior art director and commercial graphic designer**:
 
-Plansza powyżej prezentuje cztery różne kierunki graficzne wygenerowane i zweryfikowane dwurundowym audytem `R58` ([pełny opis i prompty](examples/10-graphic-craft-3d-and-presenter.md)):
+- **Research & clarify first (`R51`)** — inspects the brand, Meta Ad Library, competitors and reviews, asks 3–6 sharp questions once, then locks a decision note.
+- **Commit to one of 41 visual languages (`R45`)** — from sculpted 3D type, floating studio levitation, presenter-led graphic heroes and high-speed splashes (`37–41`) to quiet editorial, proof of process and performance stickers.
+- **Lock real product & presenter identity (`R03`, `R57`)** — preserves exact product geometry, materials and labels 1:1, and locks real presenter bone structure, natural skin pores, neutral face lighting and zero cutout halos.
+- **Always audit before delivery (`R58`)** — lints prompts before spending credits (`scripts/prompt_lint.py`), then runs a mandatory 6-point post-render audit (verbatim text & diacritics transcription, 100% fidelity check, lighting/effect coherence, 150 px phone thumbnail test, `/20` rubric and one-decision fix loop).
 
-| Reklama | Język wizualny (Atlas 2026) | Co decyduje o jakości jak od profesjonalnego grafika |
+---
+
+## See the craft behind the result
+
+The showcase above demonstrates four distinct commercial graphic directions verified across a two-round `R58` audit ([worked walkthrough & prompts](examples/10-graphic-craft-3d-and-presenter.md)):
+
+| Ad | Visual Dialect ([Style Atlas](references/style-atlas-2026.md)) | Studio graphic decisions |
 |---|---|---|
-| **01 · Napój („PEŁNA MOC”)** | `37` Typografia 3D + `38` Floating studio levitation | Lewitująca puszka w 3 planach głębi, świeże limonki i krople, rzeźbione napisy 3D z fazowaniem i jednym kierunkiem światła + czyste polskie „Ł” i płaski przycisk CTA |
-| **02 · Personal brand („SKALUJ REKLAMY”)** | `39` Presenter-led graphic hero | Realistyczna faktura skóry, wierna geometria twarzy (`R57`), neutralne światło na twarzy + chłodny rim light na ramionach, zero obwódki po wycięciu i wielki nagłówek schowany za sylwetką |
-| **03 · Słuchawki („CZYSTY DŹWIĘK”)** | `40` Depth-sandwich product poster | Produkt wysunięty przed masywną żółtą typografię 3D, miękki cień rzucany na litery, bezpieczny odstęp dla „Ź” i „Ę” oraz jedna konkretna pigułka specyfikacji (`40 H`) |
-| **04 · Serum („BLASK W 7 DNI”)** | `41` High-speed motion freeze & splash | Zamrożony rozbryzg złotego płynu podświetlony od tyłu (1/4000s), ostra butelka z matowego szkła i spokojna górna strefa pod szeryfowy nagłówek |
+| **01 · Beverage (`PURE ENERGY`)** | `37` Sculpted 3D type + `38` Floating studio levitation | Levitating can across 3 Z-depth planes, real lime slices & crisp droplets, bevelled 3D extruded lettering unified under one studio key light and a flat high-contrast CTA pill |
+| **02 · Personal Brand (`SCALE YOUR ADS`)** | `39` Presenter-led graphic hero | Authentic skin texture & exact facial geometry (`R57`), neutral face key light + cool shoulder rim light, zero cutout halo and oversized condensed headline layered cleanly behind the shoulders |
+| **03 · Headphones (`PURE SOUND`)** | `40` Depth-sandwich product poster | Unchanged product anchored in front of extruded matte-yellow 3D block letters, realistic shadow cast onto the type and one clean floating spec pill (`40 H`) |
+| **04 · Serum (`GLOW IN 7 DAYS`)** | `41` High-speed motion freeze & splash | Backlit golden liquid splash frozen at 1/4000s crispness, tack-sharp satin amber bottle and quiet upper serif headline well clear of the dropper cap |
 
-Ten sam skill równie pewnie prowadzi spokojniejszy kierunek editorial, bez zbędnych efektów:
+The same system directs restrained editorial campaigns whenever the brand calls for calm precision:
 
-![Wariant editorial: naturalne światło, spokojniejsze kolory i czytelna hierarchia](assets/meta-ads-designer-editorial.png)
+![Editorial variation with natural light, quieter colours and clear hierarchy](assets/meta-ads-designer-editorial.png)
 
-*Druga plansza demonstracyjna (kierunek editorial). Skill dobiera styl do marki i briefu — od mocnej grafiki 3D i floatingu po minimalistyczny editorial.*
+*Second demonstration board (editorial direction). Brand identity always outranks trend — from bold 3D graphic craft and levitation to quiet studio editorial.*
 
-### Anti-slop w praktyce: przed vs po
+---
 
-| Wymiar | Domyślny prompt AI (przed) | Meta Ads Designer 6.8 (po) |
+### Before vs. After: eliminating AI slop
+
+| Dimension | Default AI prompt (before) | Meta Ads Designer 6.8 (after) |
 |---|---|---|
-| **Copy i typografia** | „Najlepsza kawa w mieście! 🔥”, brak kroju, ucięte polskie znaki *(blokowane przez `prompt_lint.py`)* | Nazwany krój lub wykończenie 3D, konkretny nagłówek w cudzysłowie z polskimi znakami (`Ł`, `Ź`, `Ę`, `Ó`) + jawny zakaz `no other text` |
-| **Efekty i głębia** | Losowe neonowe poświaty, iskierki, płaski naklejony packshot | Świadomy floating w 3 planach głębi, spójny kierunek światła studyjnego, uziemione cienie, high-speed splash i kontrolowany rim light (`R56`) |
-| **Produkt i twarz prezentera** | Zmyślony kształt produktu, plastikowa twarz z AI | Blokada wierności 1:1 dla produktu (`R03`) oraz geometrii twarzy, porów skóry i czystej krawędzi bez halo dla prezentera (`R57`) |
-| **Weryfikacja** | „Wygląda nieźle” na oko | **Obowiązkowy audyt `R58`** przed i po generacji: `prompt_lint.py` + transkrypcja tekstu, kontrola wierności 100%, test miniatury, ocena `/20` i pętla poprawek |
+| **Copy & typography** | “Best coffee in town! 🔥 Discover [BRAND]!” with generic default fonts *(blocked by `prompt_lint.py`)* | Named typeface class/weight or 3D material finish, short selling headline (`R52`), protected diacritics + explicit `no other text` |
+| **Effects & depth** | Random neon glow, glowing orbs, flat pasted packshot | 3-plane floating choreography, unified studio key + rim light, grounded shadows and frozen high-speed splashes (`R56`) |
+| **Product & presenter fidelity** | Hallucinated product shape, waxy plastic AI face | 1:1 product geometry/label lock (`R03`) + exact presenter facial identity, natural skin pores and zero cutout halo (`R57`) |
+| **Verification** | Eyeballed “looks fine” | **Mandatory `R58` audit** pre- and post-render: `prompt_lint.py` + verbatim transcription, 100% fidelity inspection, 150 px thumbnail test, `/20` score & fix loop |
 
-## Nowość w 6.8: warsztat profesjonalnego grafika i obowiązkowy audyt
+---
 
-- **`R56` · Warsztat graficzny: typografia 3D, floating i świadome efekty.** Osobny przewodnik [graphic-craft-3d-and-fidelity.md](references/graphic-craft-3d-and-fidelity.md) opisuje precyzyjny kerning i ochronę polskich znaków, pięć studyjnych materiałów napisów 3D (matowy blok, szczotkowany chrom, nadmuchiwany winyl, fazowane szkło akrylowe, warstwowa wycinanka), kompozycje floating w 3 planach głębi oraz wyraźną granicę między efektem studyjnym a AI-slopem.
-- **`R57` · Wierność produktu i twarzy prezentera.** Twarda blokada referencji produktu (kształt, proporcje, etykieta, materiał) oraz portretu prezentera/eksperta (rysy twarzy, naturalna skóra z porami, neutralne światło kluczowe na skórze, chłodny rim light na sylwetce, zero obwódki „cutout halo”).
-- **`R58` · Zawsze rób audyt.** Żadna kreacja nie wychodzi bez audytu: pre-flight promptu (`scripts/prompt_lint.py` sprawdza teraz także ogólnikowe „modern sans-serif” pod `R17`), a po generacji obowiązkowy 6-punktowy raport audytowy (transkrypcja + diakrytyki, wierność produktu/prezentera, fizyka efektów i światła, test miniatury 150px, hard faile `R56-type-break` / `R57-likeness`, ocena `/20` i automatyczna pętla poprawek poniżej 16/20).
-- **Pięć nowych stylów graficznych (37–41)** w [Atlasie stylów 2026](references/style-atlas-2026.md): *Sculpted 3D type hero (37)*, *Floating studio levitation (38)*, *Presenter-led graphic hero (39)*, *Depth-sandwich product poster (40)* oraz *High-speed motion freeze & splash (41)* — łącznie **41 języków wizualnych**.
-- **Nowe przykłady z pełnym audytem:** [10-graphic-craft-3d-and-presenter.md](examples/10-graphic-craft-3d-and-presenter.md) i gotowe prompty [graphic-craft-3d-and-presenter.txt](examples/prompts/graphic-craft-3d-and-presenter.txt).
-
-### Fundamenty z wersji 6.0–6.7
-
-- **Zawsze generacja AI od zera (`R50`) + najpierw research i pytania (`R51`).** Agent bada stronę marki, Meta Ad Library, konkurencję i opinie, zadaje 3–6 trafnych pytań naraz z domyślnymi odpowiedziami i generuje finalną reklamę razem z typografią i układem.
-- **Słowa muszą sprzedawać (`R52`).** Test sprzedażowy na każdym nagłówku — konkretna korzyść i dowód zamiast pustych haseł nastrojowych.
-- **Atlas 41 stylów + 15 formatów perswazji (`R45`–`R48`).** Jeden spójny język wizualny na reklamę, format wynikający wyłącznie z realnego dowodu, strefy bezpieczne Reels/Stories (14% góra, 35% dół) i eksport 4:5 (1440×1800).
-- **Odporność na trendy i prawo UE (`R53`–`R55`).** Weryfikacja zużytych motywów w Ad Library, projektowanie pod remiks Advantage+ oraz zakaz udawania prawdziwych dowodów przez obrazy AI (zgodnie z art. 50 AI Act).
-
-## Jak działa
+## How it works
 
 ```mermaid
 flowchart LR
-    A["Brief i research"] --> B["Format + styl (1 z 41)"]
+    A["Brief & research (R51)"] --> B["Format + style (1 of 41)"]
     B --> C["Prompt + pre-flight lint"]
-    C --> D["Generacja AI"]
-    D --> E["Obowiązkowy audyt R58"]
-    E -->|"< 16/20 lub fail"| C
-    E -->|"≥ 16/20 · 0 faili"| F["Gotowa reklama"]
+    C --> D["AI image generation (R50)"]
+    D --> E["Mandatory R58 audit"]
+    E -->|"< 16/20 or hard fail"| C
+    E -->|"≥ 16/20 · 0 hard fails"| F["Ship-ready creative"]
 ```
 
-1. **Research i pytania (`R51`)** — agent bada markę, Ad Library i konkurencję, zadaje 3–6 pytań i spisuje notatkę decyzyjną.
-2. **Format i styl (`R45`, `R46`)** — dobiera szkielet perswazji, na który pozwala dowód, oraz jeden z 41 języków wizualnych (w tym 3D, floating, prezenter, editorial, craft).
-3. **Warsztat i wierność (`R56`, `R57`)** — precyzuje typografię z polskimi znakami, głębię 3D/floating, wspólne światło studyjne i twardą blokadę referencji produktu lub twarzy prezentera.
-4. **Prompt + pre-flight (`R50`)** — zapisuje spójny prompt z dokładnymi cytatami i odpala `scripts/prompt_lint.py`.
-5. **Obowiązkowy audyt i pętla poprawek (`R58`)** — po generacji agent zawsze transkrybuje tekst, sprawdza wierność w 100%, ocenia efekty, test miniatury i punktuje `/20`. Przy błędzie zmienia jedną decyzję i generuje ponownie aż do pełnego PASS.
+1. **Research & questions (`R51`)** — study the brand, Meta Ad Library, 2–3 competitors and reviews; ask 3–6 sharp questions once with defaults; write a decision note.
+2. **Format & visual language (`R45`, `R46`)** — pick a persuasion skeleton backed by real proof and commit to one of **41 visual languages** (never mix two dialects in one frame).
+3. **Graphic craft & fidelity (`R56`, `R57`)** — direct exact typography & diacritics, 3D/floating depth planes, unified studio light and strict reference locks for product or presenter likeness.
+4. **Prompt & pre-flight audit (`R50`)** — compile exact quoted copy and run `scripts/prompt_lint.py` before spending credits.
+5. **Mandatory post-render audit (`R58`)** — transcribe every visible word verbatim, inspect product/presenter fidelity at 100%, verify lighting/shadows and 150 px thumbnail readability, score `/20`, and iterate one decision at a time until clean PASS.
 
-Jeśli prosisz tylko o prompt, praca kończy się audytem pre-flight promptu. Agent nigdy nie ocenia obrazu, którego nie widział.
+Prompt-only requests finish with the pre-flight prompt audit. The agent never scores an image it has not seen.
 
-## Szybki start
+---
 
-### W zwykłym czacie
+## Quick start
 
-Wklej [core.md](core.md) jako instrukcję lub dodaj go jako materiał do rozmowy. Potem podaj krótki brief:
+### Option 1 — As an AI agent skill (Claude Code, Codex, Cursor, Hermes, Antigravity)
 
-> Zaprojektuj reklamę 4:5 na Instagram dla mojego napoju rzemieślniczego. Załączam zdjęcie puszki (zachowaj 1:1). Styl: floating + rzeźbiona typografia 3D. Nagłówek: „PEŁNA MOC”, przycisk: „ZAMÓW TERAZ”. Zadbaj o polskie „Ł”, spójne światło studyjne i przeprowadź pełny audyt R58 przed oddaniem.
-
-### Jako skill dla agenta
-
-Sklonuj repozytorium i umieść cały katalog w katalogu skilli swojego agenta:
+Clone the repository into your agent's skills directory:
 
 ```bash
 git clone https://github.com/aievolutionpl/meta-ads-designer.git
 ```
 
-Instrukcją wejściową jest [SKILL.md](SKILL.md). Szczegóły dla poszczególnych hostów znajdziesz w [INSTALL.md](INSTALL.md).
+The entrypoint is [SKILL.md](SKILL.md). See [INSTALL.md](INSTALL.md) for host-specific setup.
 
-## Co pomaga wyeliminować AI-slop
+### Option 2 — In any AI chat (ChatGPT, Claude, Gemini)
 
-- **Jedna dominanta i czytelna głębia.** Produkt, prezenter albo rzeźbiony nagłówek 3D prowadzi wzrok w sekundę.
-- **Typografia bez zgadywania.** Konkretny krój, ciężar, odstępy, materiał 3D i ochrona polskich diakrytyków (`ą ć ę ł ń ó ś ź ż`).
-- **Wierność produktu i twarzy (`R03`, `R57`).** Referencje to dokument techniczny — zero zniekształconych etykiet i zero plastikowych twarzy AI.
-- **Świadome efekty zamiast filtrów (`R56`).** Jeden kierunek światła, realne cienie i 3 plany głębi zamiast losowych neonów i iskierek.
-- **Zawsze audyt (`R58`).** Transkrypcja co do znaku, kontrola w 100% i test miniatury przed oddaniem każdej kreacji.
+Paste [core.md](core.md) as custom instructions (or attach it to the chat), then send your brief:
 
-## Materiały w repozytorium
+> Design a 4:5 Instagram ad for my craft lime energy drink. Attached is the exact can photo (preserve 1:1). Style: floating studio levitation + sculpted 3D typography. Headline: “PURE ENERGY”, CTA pill: “SHOP NOW”. Keep studio lighting unified, avoid neon glow, and run a full R58 audit before delivering.
 
-| Materiał | Do czego służy |
+---
+
+## What's new in 6.8
+
+- **`R56` · Commercial graphic craft** — dedicated studio guide [graphic-craft-3d-and-fidelity.md](references/graphic-craft-3d-and-fidelity.md) covering optical kerning, multilingual diacritic protection, 5 sculpted 3D lettering finishes (extruded matte block, brushed chrome, inflated vinyl, bevelled acrylic, layered die-cut), 3-plane floating choreography and commercial effects vs. AI slop.
+- **`R57` · Product & presenter face fidelity** — strict reference preservation blocks for 1:1 physical products and real founders/presenters (facial geometry, natural skin texture, neutral skin key light, edge rim separation, zero cutout halo).
+- **`R58` · Mandatory always-on audit** — structured 6-point audit block in [qa-gate.md](references/qa-gate.md) §7, new hard fails (`R56-type-break`, `R57-likeness`), and vague-typography detection (`R17`) in `scripts/prompt_lint.py`.
+- **5 new visual dialects (`37–41`)** in [Style Atlas 2026](references/style-atlas-2026.md): *Sculpted 3D type hero*, *Floating studio levitation*, *Presenter-led graphic hero*, *Depth-sandwich dynamic product poster*, and *High-speed motion freeze & splash* (**41 total**).
+- **2026 platform readiness (`R45`–`R55`)** — 4:5 default (1440×1800), unified 9:16 safe zones (14% top / 35% bottom), Advantage+ machine remix protection, Andromeda concept diversity, Ad Library signal-decay checks and EU AI Act Art. 50 provenance discipline.
+
+---
+
+## Repository map
+
+| Resource | Purpose |
 |---|---|
-| [SKILL.md](SKILL.md) | Instrukcja agenta i dobór materiałów |
-| [core.md](core.md) | Samodzielna instrukcja do wklejenia w czacie |
-| [Graphic craft, 3D & fidelity](references/graphic-craft-3d-and-fidelity.md) | Typografia, napisy 3D, floating, efekty studyjne, wierność produktu i twarzy prezentera |
-| [Art direction](references/art-direction.md) | Od celu marketingowego do kompozycji i typografii |
-| [Prompt craft](references/prompt-craft.md) | Pisanie i pre-flight audit promptów |
-| [Research i pytania](references/discovery-and-research.md) | Research, pytania przed generacją, notatka decyzyjna, obowiązkowy audyt wyników |
-| [Atlas stylów 2026](references/style-atlas-2026.md) | 41 języków wizualnych (w tym 37–41: 3D, floating, prezenter, depth-sandwich, splash) |
-| [Formaty statyczne](references/static-ad-formats.md) | Szkielety perswazji, dowód, lejek i dopasowanie do branży |
-| [Visual Advertising Engine](visual-advertising-engine.md) | Kanoniczne reguły R01–R58 |
-| [QA gate](references/qa-gate.md) | Linter promptów (`scripts/prompt_lint.py`), 3 warstwy QA i karta audytu `R58` |
-| [Przykłady 3D, floating & prezenter](examples/10-graphic-craft-3d-and-presenter.md) | Cztery profesjonalne briefy, gotowe prompty i realny dwurundowy audyt `R58` |
-| [Layout system](references/layout-system.md) | Punkty wyjścia dla siatki, marginesów i skali tekstu |
-| [Diagnostyka kreacji](references/creative-diagnostics.md) | Z eksportu Ads Managera do kolejnego briefu (`scripts/creative_diagnostics.py`) |
-| [Platformy](references/platform-compliance.md) | Strefy bezpieczne, limity tekstu, remiks Advantage+, etykiety AI, AI Act |
-| [Pozostałe przykłady](examples/README.md) | Briefy, prompty i omówienie decyzji |
+| [SKILL.md](SKILL.md) | Agent entrypoint, workflow and resource routing |
+| [core.md](core.md) | Self-contained instruction file for any AI chat |
+| [Visual Advertising Engine](visual-advertising-engine.md) | Canonical rules `R01`–`R58` (single source of truth) |
+| [Graphic craft, 3D & fidelity](references/graphic-craft-3d-and-fidelity.md) | Precision typography, 3D lettering, floating depth, studio effects, product & presenter likeness |
+| [Style atlas 2026](references/style-atlas-2026.md) | 41 visual languages, signal-decay check and reference-board DNA |
+| [QA gate & R58 audit](references/qa-gate.md) | Prompt linter (`scripts/prompt_lint.py`), 3 QA layers & mandatory `R58` audit card |
+| [Discovery & research](references/discovery-and-research.md) | Brand/Ad Library research, discovery questions, decision note & audit loop |
+| [Art direction](references/art-direction.md) | Turning a marketing claim into a visible visual mechanism |
+| [Prompt craft](references/prompt-craft.md) | Model-independent prompt structure & pre-flight checklist |
+| [Static ad formats](references/static-ad-formats.md) | 15 persuasion skeletons matched to real proof and funnel stage |
+| [Layout system](references/layout-system.md) | Grids, 8% safe margins, type scale and contrast specs |
+| [Creative diagnostics](references/creative-diagnostics.md) | Ads Manager CSV diagnostics (`scripts/creative_diagnostics.py`) → next brief |
+| [Platform compliance](references/platform-compliance.md) | Safe zones, Advantage+ remix controls, AI info labels & EU AI Act |
+| [Worked examples](examples/README.md) | Real-structure briefs, linted prompts & two-round `R58` audit walkthroughs |
 
-## Weryfikacja i rozwój
+---
+
+## Verification & development
 
 ```bash
 pip install -r requirements.txt
@@ -137,10 +143,15 @@ python scripts/test_prompt_lint.py
 python scripts/prompt_lint.py examples/prompts/*.txt
 ```
 
-Kontrole dokumentacji sprawdzają linki (w tym grafiki), odwołania do reguł, wersje (`SKILL.md`, `plugin.json`, `README`, `CHANGELOG`) i strukturę frontmatter. Skrypt QA bada wybrane cechy techniczne obrazu; pełny audyt kompozycji, pisowni i wierności wymaga kroku wizyjnego `R58`.
-
-Zasady współpracy: [CONTRIBUTING.md](CONTRIBUTING.md). Historia zmian: [CHANGELOG.md](CHANGELOG.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
 Created by **AI Evolution Labs** · [MIT License](LICENSE) · [aievolutionlabs.io](https://aievolutionlabs.io/)
+
+<details>
+<summary>🇵🇱 Polish documentation</summary>
+
+Polska wersja dokumentacji znajduje się w [docs/README.pl.md](docs/README.pl.md).
+
+</details>
