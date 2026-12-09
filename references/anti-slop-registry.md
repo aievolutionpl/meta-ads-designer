@@ -52,7 +52,7 @@ Distinct from designed slop: nobody chose these, the model produced them. They a
 
 ## 1b · 2026 tells: trend slop and the synthetic look
 
-> **Deliberate exception (R42):** the social-service dialects in [`style-atlas-2026.md`](style-atlas-2026.md) (styles 13–16) use glossy 3D icons, glow and floating elements on purpose. They are valid when there are few icons, each stands for a real channel or benefit, and one headline still sells (R52). The bans below target the same devices used as decoration without a job.
+> **Deliberate exception (R42, R56):** the social-service dialects (13–16) and commercial graphic craft dialects (37–41) in [`style-atlas-2026.md`](style-atlas-2026.md) use sculpted 3D typography, controlled studio levitation, high-speed splashes, directional rim lighting and crisp floating spec pills on purpose. They are valid when unified by one shared light direction, grounded shadows, high typography legibility and one selling headline (R52) — see [`graphic-craft-3d-and-fidelity.md`](graphic-craft-3d-and-fidelity.md). The bans below target random neon glow, floating sparkles, waxy AI faces and clutter without a job.
 
 Audiences now report that they spot AI-generated ads on sight and trust them less. These are the tells they react to, and the trend versions of decoration without a decision. Full style guidance: [`style-atlas-2026.md`](style-atlas-2026.md) §5.
 

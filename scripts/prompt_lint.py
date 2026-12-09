@@ -69,6 +69,7 @@ DECAYED = [r"dither\w*", r"\bascii\b", r"pixel grid", r"scan ?lines?", r"grain o
            r"halftone (background|pattern|overlay|texture)"]
 VISUAL_SLOP = [r"purple gradient", r"blue[- ]to[- ]purple", r"glassmorphism", r"frosted glass", r"neon glow",
                r"glowing (orbs?|accents?)", r"floating particles", r"magical sparkles?", r"gradient text"]
+VAGUE_TYPE = [r"\bmodern sans[- ]serif\b", r"\bclean font\b", r"\bnice font\b", r"\bstylish font\b", r"\belegant font\b"]
 EVIDENCE = [r"real customer", r"actual customer", r"testimonial", r"before[ /-]+(and[ -]+)?after",
             r"behind[- ]the[- ]scenes", r"making[- ]of", r"our (team|staff|employees)", r"user[- ]generated"]
 
@@ -147,9 +148,10 @@ def lint(prompt: str) -> list[Finding]:
 
     for level, rule, pats, label in (
         ("FAIL", "R48-fake-ui", FAKE_UI, "fake functional UI"),
+        ("WARN", "R17", VAGUE_TYPE, "vague typography — name a typeface class/family, weight, width or 3D finish"),
         ("WARN", "R40", DENSITY, "density adjectives request micro-repetition, describe the material"),
         ("WARN", "R53", DECAYED, "decayed trend cue, check the Ad Library before borrowing it"),
-        ("WARN", "R05", VISUAL_SLOP, "visual slop vocabulary (expected only in styles 13–16, R42)"),
+        ("WARN", "R05", VISUAL_SLOP, "visual slop vocabulary (expected only when deliberate in styles 13–16 / 37–41, R42/R56)"),
         ("WARN", "R55", EVIDENCE, "evidence words, build from real references or make the staging obvious"),
     ):
         hits = mentions(prompt, pats)

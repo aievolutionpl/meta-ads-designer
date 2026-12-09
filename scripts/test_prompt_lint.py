@@ -54,6 +54,7 @@ def main() -> int:
          pl.headline('Ad for "ACME" with "Two words".', ["ACME", "Two words"]) == "Two words"),
         ("a question as copy warns", "R52" in rules(GOOD.replace("Croissant w 12 minut", "Głodny?"), "WARN")),
         ("dithering warns as a decayed cue", "R53" in rules(GOOD + " Dithered texture over the photo.", "WARN")),
+        ("vague typography warns under R17", "R17" in rules(GOOD + " Set in a modern sans-serif.", "WARN")),
         ("density adjectives warn", "R40" in rules(GOOD + " Ultra-detailed, 8k.", "WARN")),
         ("a testimonial warns under R55", "R55" in rules(GOOD + " Styled as a real customer testimonial.", "WARN")),
         ("a missing ratio warns", "R48" in rules(GOOD.replace("Vertical 4:5 ", ""), "WARN")),

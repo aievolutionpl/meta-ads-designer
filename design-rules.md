@@ -5,24 +5,24 @@
 
 **Why this exists.** Image models have no taste. Left to themselves they converge on the same boring, unconvincing look: tiny clip-art icons, generic purple-blue gradients, default fonts, text slapped onto photos like a Canva template, invented dishes the restaurant never served, logos mangled by a redraw. This charter is the antidote.
 
-**This file does not restate the rules.** The rules live in one place — [`visual-advertising-engine.md`](visual-advertising-engine.md), as stable IDs `R01`–`R44`. This charter explains the doctrine and tells you which file to open next.
+**This file does not restate the rules.** The rules live in one place — [`visual-advertising-engine.md`](visual-advertising-engine.md), as stable IDs `R01`–`R58`. This charter explains the doctrine and tells you which file to open next.
 
 **How to use it.**
 - **As an agent skill** → load [`SKILL.md`](SKILL.md) (it routes from here).
 - **As a paste-into-any-chat** → paste [`core.md`](core.md) as a custom instruction. It's the complete general-knowledge inject.
-- **As a checklist** → run [`references/qa-gate.md`](references/qa-gate.md) on every output before you ship it.
+- **As a mandatory audit gate** → run [`references/qa-gate.md`](references/qa-gate.md) on every output before you ship it (`R58`).
 
 ---
 
 ## How to interpret the recipes
 
-Use [art direction](references/art-direction.md) and [prompt craft](references/prompt-craft.md) for R42–R44. Choose medium and hierarchy for the marketing message; an event title can be a flyer's hero. Photography rules apply to photography. The style bans below warn against arbitrary defaults, not deliberate brand palettes or coherent graphic directions. Protect identity, facts and readability; let colour, type and composition serve the brief. For prompt-only requests, review the prompt rather than an imagined image.
+Use [art direction](references/art-direction.md), [graphic craft](references/graphic-craft-3d-and-fidelity.md) and [prompt craft](references/prompt-craft.md) for R42–R44 and R56–R58. Choose medium and hierarchy for the marketing message; an event title, sculpted 3D headline, floating product or presenter portrait can be the hero. Photography rules apply to photography. The style bans below warn against arbitrary defaults, not deliberate brand palettes or coherent graphic directions. Protect identity, facts, likeness and readability; let colour, type, 3D craft and composition serve the brief. For prompt-only requests, audit the prompt rather than an imagined image.
 
 ## 0 · The one-line law
 
-> **A great ad reads in one second, from a thumbnail, and looks like it was art-directed by a human.** If it could be mistaken for a Canva template or "an image from ChatGPT" — it's slop.
+> **A great ad reads in one second, from a thumbnail, and looks like it was art-directed by a senior graphic designer.** If it could be mistaken for a Canva template or "an image from ChatGPT" — it's slop.
 
-> **DON'T DECORATE. DIRECT.** One product. One idea. One strong visual.
+> **DON'T DECORATE. DIRECT. ALWAYS AUDIT.** One product. One idea. One strong visual.
 
 ---
 
@@ -30,12 +30,13 @@ Use [art direction](references/art-direction.md) and [prompt craft](references/p
 
 | Your question | Open |
 |---------------|------|
-| What are the rules? | [`visual-advertising-engine.md`](visual-advertising-engine.md) — R01–R55, authoritative |
+| What are the rules? | [`visual-advertising-engine.md`](visual-advertising-engine.md) — R01–R58, authoritative |
 | I need one page to paste into a chat | [`core.md`](core.md) |
+| How do I direct 3D type, floating depth, effects, product & presenter face fidelity? | [`references/graphic-craft-3d-and-fidelity.md`](references/graphic-craft-3d-and-fidelity.md) |
 | How big is the headline? What grid? What colors? | [`references/layout-system.md`](references/layout-system.md) |
 | What should the headline actually *say*? | [`references/headline-system.md`](references/headline-system.md) |
-| Is this output good enough to ship? | [`references/qa-gate.md`](references/qa-gate.md) |
-| Which visual language fits, and what does 2026 look like? | [`references/style-atlas-2026.md`](references/style-atlas-2026.md) |
+| Is this output good enough to ship? (Mandatory audit) | [`references/qa-gate.md`](references/qa-gate.md) |
+| Which visual language fits (41 styles), and what does 2026 look like? | [`references/style-atlas-2026.md`](references/style-atlas-2026.md) |
 | Which static format persuades with the proof I have? | [`references/static-ad-formats.md`](references/static-ad-formats.md) |
 | What does a finished prompt look like? | [`examples/`](examples/) — full briefs → prompts → verdicts |
 | Restaurant / hotel / services brief | [`references/hospitality-food-services-playbook.md`](references/hospitality-food-services-playbook.md) |

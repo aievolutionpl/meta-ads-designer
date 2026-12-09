@@ -19,11 +19,12 @@ Usage: python scripts/check_docs.py [--root .]     exits non-zero on any failure
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
 
-LINK = re.compile(r"\[[^\]]*\]\(([A-Za-z0-9_./-]+\.(?:md|py|png|html))\)")
+LINK = re.compile(r"\[[^\]]*\]\(([A-Za-z0-9_./-]+\.(?:md|py|png|jpg|jpeg|webp|html))\)")
 SECTION = re.compile(r"`([A-Za-z0-9_./-]+\.md)`\s*§([0-9]+(?:\.[0-9]+)?)")
 HEADING = re.compile(r"^##\s+([0-9]+(?:\.[0-9]+)?)\s*·", re.M)
 RULE_CITE = re.compile(r"`(R[0-9]{2})`")
@@ -132,6 +133,11 @@ def check_version(root: Path, fm: dict[str, str], fails: list[str]) -> None:
         latest = re.search(r"^## \[([0-9]+\.[0-9]+\.[0-9]+)\]", changelog.read_text(encoding="utf-8"), re.M)
         if latest and latest.group(1) != version:
             fails.append(f"CHANGELOG.md tops out at {latest.group(1)}, SKILL.md says {version}")
+    plugin_json = root / ".claude-plugin" / "plugin.json"
+    if plugin_json.exists():
+        pj_ver = json.loads(plugin_json.read_text(encoding="utf-8")).get("version")
+        if pj_ver and pj_ver != version:
+            fails.append(f".claude-plugin/plugin.json says {pj_ver}, SKILL.md says {version}")
     for readme in ("README.md", "README.en.md"):
         path = root / readme
         if not path.exists():

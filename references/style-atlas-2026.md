@@ -60,6 +60,11 @@ Decide in this order and stop as soon as the choice is forced:
 | Furniture, interiors and homeware | 30 Room-to-retail panel · 31 Architectural daylight · 33 Low-key interiors · 34 Feature chips |
 | A person using a product with a bold lifestyle hook | 32 Wavy headline lifestyle |
 | One product or service crossing a graphic frame | 35 Single post frame · 36 Service through a device frame |
+| Bold 3D lettering as visual centerpiece with product | 37 Sculpted 3D type hero · 40 Depth-sandwich product poster |
+| Dynamic floating product, ingredients or accessories | 38 Floating studio levitation · 41 High-speed motion freeze & splash |
+| Personal brand, founder, expert, course or creator ad | 39 Presenter-led graphic hero · 15 Script accent · 36 Service through a device frame |
+| Tech, audio, sneaker or gadget launch with depth & specs | 40 Depth-sandwich product poster · 25 Tonal product launch · 34 Feature chips |
+| Beverages, skincare, food or sport action scroll-stopper | 41 High-speed motion freeze & splash · 38 Floating studio levitation |
 
 ## 3 · The atlas
 
@@ -416,20 +421,69 @@ Choose the technique the supplied reference demonstrates. Rebuild it with the ad
 - **Prompt fragment.** “A staged creator works at a laptop in front of a large empty smartphone outline on a deep cobalt set. Keep the screen graphic empty. On the right, set ‘Kampanie Meta dla sklepów’ and ‘Zobacz zakres’.”
 - **Fails when.** The scene reads as an endorsed platform ad or an authentic staff portrait without a source. Keep the frame clearly illustrative, omit system controls and fabricated results, and use actual identity references for named people (R55).
 
+### Commercial graphic craft dialects (37–41)
+
+Added in 6.8.0 (R56–R58). Agency-grade social media graphic styles built around sculpted 3D typography, controlled studio levitation, presenter likeness integration, depth-sandwiched headlines and high-speed commercial effects. Read [graphic craft, 3D type & fidelity](graphic-craft-3d-and-fidelity.md) before compiling these into production prompts.
+
+### 37 · Sculpted 3D type hero
+
+- **DNA.** Short 1–3 word display headline rendered as a physical 3D object (extruded matte architectural block, brushed chrome, inflated glossy vinyl, or bevelled acrylic glass) occupying the heart of the frame, interacting directly with the unchanged hero product (product leaning against, passing in front of, or reflecting in the 3D letters). Unified directional studio key light, clean specular bevels, ambient occlusion and real cast shadows. Pair with a flat, crisp sans-serif CTA pill or support line so hierarchy stays spotless.
+- **Signature device.** Tangible 3D typography lit by the exact same studio key light as the product.
+- **Use for.** Launches, FMCG, beverages, audio/tech, e-commerce promos, bold event drops and cold scroll-stoppers.
+- **Avoid for.** Long headlines (>3 words), complex disclaimers or quiet heritage luxury.
+- **Prompt fragment.** “Vertical 4:5 studio ad on a deep emerald sweep. Massive extruded white-and-lime 3D block letters with crisp 45-degree bevels spell ‘PEŁNA MOC’ across the center, lit from upper-left with realistic specular highlights and soft ambient occlusion. The supplied silver craft can tilts slightly in front of the center of the letters, leaving every glyph and the Polish ‘Ł’ fully readable. One clean flat white CTA pill at the bottom reads ‘ZAMÓW TERAZ’. No other text.”
+- **Fails when.** 3D extrusions merge or break diacritics (`R56-type-break`), lighting on the letters disagrees with lighting on the product, or body copy is also extruded in 3D.
+
+### 38 · Floating studio levitation
+
+- **DNA.** The unchanged hero product levitates dynamically in mid-air at an 8–18° tilt across three explicit Z-planes: 1–2 softly blurred foreground accents (citrus slice, ice cube, coffee bean, droplet), the razor-sharp hero product in midground, and a clean tonal studio sweep behind with a soft distant ground shadow anchoring the height. Directional key light + crisp rim separation light along every edge. Clean display or 3D headline sits cleanly above or behind without colliding with the product label.
+- **Signature device.** Three-plane floating choreography anchored by a distant ground shadow and studio strobe crispness.
+- **Use for.** Drinks, cosmetics, sneakers, gadgets, supplements, coffee, DTC product launches.
+- **Avoid for.** Heavy furniture or local services where levitation undermines physical credibility.
+- **Prompt fragment.** “Vertical 4:5 commercial studio photograph on a smooth cobalt-to-navy tonal sweep. The exact supplied matte-black sneaker floats dynamically at a 14-degree angle in the center, razor-sharp, lit by a softbox from upper-left and a crisp cool rim light separating the sole. Two subtle motion-blurred fabric lace tips and a few crisp water droplets sit in the foreground plane; a soft distant elliptical shadow grounds the bottom sweep. Bold white Archivo Black headline across the upper quiet zone: ‘LEKKI KROK’. No other text.”
+- **Fails when.** Floating items turn into random glowing orbs/sparkles (`R05`), lighting looks pasted-on with no ground shadow, or floating elements cover the product logo.
+
+### 39 · Presenter-led graphic hero
+
+- **DNA.** A real supplied presenter, founder, coach or creator photographed chest-up or waist-up in a confident 3/4 stance, integrated seamlessly over a clean graphic studio backdrop (deep obsidian, cobalt, emerald or subtle architectural geometry). Strict facial likeness lock (`R57`) with authentic skin pores and neutral studio key light on the face; thin colour-matched rim light separates shoulders and hair with zero cutout halo. Oversized bold condensed display type layers cleanly *behind* the shoulders/head (≤15–20% safe occlusion, every letter and diacritic 100% legible), paired with one high-contrast accent CTA pill and optional short proof line.
+- **Signature device.** Crisp studio portrait layered in front of massive display typography with zero cutout halo.
+- **Use for.** Personal brands, courses, webinars, consultants, agencies, podcasts, SaaS founders and expert lead generation.
+- **Avoid for.** Brands without a real presenter reference (never fabricate a fake named founder, R55).
+- **Prompt fragment.** “Vertical 4:5 personal-brand graphic ad on a deep matte obsidian-navy background with subtle diagonal tonal geometry. Preserve the supplied presenter's exact face, bone structure, hairline, age, expression and natural skin texture. Frame chest-up in a minimalist black turtleneck, neutral key light on the face and crisp pale-blue rim light along the shoulders and hair, zero cutout halo. Layered behind the shoulders in massive bold white condensed caps: ‘SKALUJ’ / ‘REKLAMY’, keeping every letter legible. Vibrant orange rounded CTA pill bottom left: ‘SPRAWDŹ’. No other text.”
+- **Fails when.** Face likeness drifts into a generic AI model or waxy smoothed skin (`R57-likeness`), a white/dark fringe appears around hair (`R41-halo`), or the head blocks core letters of the headline.
+
+### 40 · Depth-sandwich dynamic product poster
+
+- **DNA.** High-impact commercial poster built in three crisp graphic layers: a clean saturated studio backdrop, massive extruded or ultra-bold display typography spanning edge-to-edge in the middle layer, and the unchanged hero product anchored cleanly *in front* of the type (casting a realistic soft shadow onto the letters while keeping occlusion ≤15–20%). One single crisp floating spec/benefit chip (`"40 H"`, `"180 g"`, `"SPF 50"`) with a realistic soft drop shadow finishes the composition.
+- **Signature device.** True Z-depth sandwich: backdrop → giant type → razor-sharp product → single floating spec chip.
+- **Use for.** Audio, consumer electronics, footwear, watches, sports gear, DTC product launches and retargeting.
+- **Avoid for.** Busy multi-item bundles where silhouettes cannot read cleanly over giant type.
+- **Prompt fragment.** “Vertical 4:5 studio poster on an electric cobalt sweep. Massive extruded matte-yellow 3D block lettering spans the middle plane reading ‘CZYSTY’ above ‘DŹWIĘK’ with generous vertical spacing so ‘Ź’ and ‘Ę’ are completely unobstructed. The supplied matte-black wireless headphones float crisply in front of the letters, casting a soft directional shadow onto the yellow type and a grounded shadow below. One crisp white floating pill on the lower right reads ‘40 H’. Preserve headphone geometry exactly. No other text.”
+- **Fails when.** Occlusion hides identifying parts of letters or diacritics (`R56-type-break`), or multiple floating chips turn the poster into dashboard clutter.
+
+### 41 · High-speed motion freeze & splash
+
+- **DNA.** Commercial studio photography captured at high-speed strobe crispness (1/4000s visual logic): the exact unchanged product suspended above or emerging from a sculpted, physically real splash of liquid, golden serum, espresso crema, steam or water crown. Tack-sharp product geometry and label, luminous backlit translucent droplets, clean architectural neutral or tonal backdrop, and restrained high-contrast display typography sitting in a completely quiet upper zone.
+- **Signature device.** Tack-sharp frozen motion framing an untouched commercial hero product.
+- **Use for.** Skincare serums, beverages, coffee/espresso, cosmetics, sauces, kitchenware and sport hydration.
+- **Avoid for.** Dry B2B services or textiles where liquid/motion has no authentic link to the product.
+- **Prompt fragment.** “Vertical 4:5 commercial high-speed studio photograph on a warm architectural sandstone backdrop. The exact supplied frosted amber glass serum bottle floats cleanly just above a razor-sharp frozen splash crown of translucent golden liquid, lit by crisp studio backlighting that makes the droplets glow naturally while keeping the bottle's proportions and label sharp. In the quiet upper third, high-contrast charcoal display serif reads ‘BLASK’ / ‘W 7 DNI’ with clean breathing room above the cap, and small wordmark ‘SOLA’ sits at bottom center. No other text.”
+- **Fails when.** Splashes look milky/muddy or swallow the product label, lighting dissolves into Voronoi noise (`R40-texture`), or typography collides with the top of the product.
+
 ## 4 · Style is the skin, format is the skeleton
 
 A style says how the ad looks. A format in [static-ad-formats.md](static-ad-formats.md) says how it persuades: bold statement, stat drop, review card, callouts, comparison and so on. Choose both explicitly, and state them in one line of the working note: "Format: product + callouts. Style: colour-block still life."
 
 | Format | Pairs well with | Clashes with |
 |---|---|---|
-| Bold statement | 1 Oversized type, 5 Quiet minimal, 9 Tactile zine | 3 Direct flash (image fights headline) |
-| Stat drop | 1 Oversized type, 2 Colour-block | 10 Reality warp |
+| Bold statement | 1 Oversized type, 37 Sculpted 3D type, 39 Presenter-led graphic hero, 5 Quiet minimal | 3 Direct flash (image fights headline) |
+| Stat drop | 1 Oversized type, 40 Depth-sandwich product poster, 2 Colour-block | 10 Reality warp |
 | Review / quote card | 7 Native interface, 6 Documentary, 5 Quiet minimal | 4 Cinematic close-up |
-| Product + callouts | 34 Studio packshot with feature chips, 8 Performance sticker, 2 Colour-block | 5 Quiet minimal (callouts destroy calm) |
+| Product + callouts | 34 Studio packshot with feature chips, 40 Depth-sandwich product poster, 38 Floating studio levitation, 8 Performance sticker | 5 Quiet minimal (callouts destroy calm) |
 | Comparison / us vs them | 7 Native interface, 8 Performance sticker | 9 Tactile zine (precision lost) |
-| Offer stack | 30 Room-to-retail panel, 8 Performance sticker, 11 Seasonal world | 5 Quiet minimal |
-| Founder / expert quote | 6 Documentary, 5 Quiet minimal | 10 Reality warp |
-| Problem → solution | 6 Documentary, 10 Reality warp | 4 Cinematic close-up |
+| Offer stack | 30 Room-to-retail panel, 8 Performance sticker, 37 Sculpted 3D type, 11 Seasonal world | 5 Quiet minimal |
+| Founder / expert quote | 39 Presenter-led graphic hero, 6 Documentary, 5 Quiet minimal | 10 Reality warp |
+| Problem → solution | 6 Documentary, 38 Floating studio levitation, 41 High-speed motion freeze, 10 Reality warp | 4 Cinematic close-up |
 
 ## 5 · Trend slop: when a style turns into a filter
 

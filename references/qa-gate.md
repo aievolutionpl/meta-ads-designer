@@ -80,30 +80,38 @@ Return ONLY this JSON, no prose:
                        including partial or truncated words"],
   "spelling_errors": [{"found": "", "expected": "", "severity": "hard|soft"}],
   "text_matches_declared_copy": true|false,
+  "diacritics_intact": true|false,
   "truncated_or_clipped_text": true|false,
+  "typography_craft_issues": ["broken/warped 3D letters, colliding diacritics,
+                               excessive occlusion >20%, uneven kerning; [] if none"],
   "focal_points": <integer: how many elements compete for first attention>,
   "product_matches_reference": true|false|"no_reference",
   "product_changes_observed": ["shape/color/logo/lettering/mechanism changes"],
+  "presenter_likeness_matches_reference": true|false|"no_presenter",
+  "presenter_issues_observed": ["face drift, waxy/plastic skin, wrong age/expression,
+                                 cutout halo on hair/shoulders, unnatural color cast; [] if none"],
   "logo_present": true|false,
   "logo_appears_redrawn": true|false|"unsure",
   "invented_food_or_props": true|false,
   "accent_color_placements": <integer>,
   "text_sits_on_busy_area": true|false,
   "anatomy_errors": ["deformed hands, extra fingers, impossible limbs"],
-  "physics_errors": ["floating objects, wrong shadows, missing contact"],
+  "physics_errors": ["floating objects lacking unified light or ground shadow,
+                      wrong shadows, missing contact"],
+  "graphic_effects_coherence": true|false,
   "texture_artifacts": ["surfaces showing cellular/Voronoi cells, webbing,
                         netting, noise clusters, speckle on flat areas, or a
                         tiled/repeating texture fill — name the surface; [] if none"],
   "unbriefed_elements": ["any shape, object or colour cast present in the image
                           with no line in the prompt behind it — session ghosting"],
   "style_coherence": true|false,
-  "visual_language": "the ONE language this reads as (oversized type, colour-block
-                      still life, direct-flash editorial, documentary, native
-                      interface, performance sticker, tactile zine...) or \"mixed\"",
+  "visual_language": "the ONE language this reads as (oversized type, sculpted 3D type,
+                      floating studio levitation, presenter-led graphic hero,
+                      depth-sandwich poster, high-speed splash, colour-block...) or \"mixed\"",
   "fake_functional_ui": ["play buttons on a still, close icons, notification
                          badges, tappable-looking checkboxes; [] if none"],
-  "edge_halo_or_bleed": ["objects ringed by a glow, seam or smear, or texture
-                          leaking across their boundary; [] if none"],
+  "edge_halo_or_bleed": ["objects or presenters ringed by a glow, seam or smear,
+                          or texture leaking across their boundary; [] if none"],
   "duplicated_or_warped": ["duplicated objects, melted geometry, impossible
                             reflections; [] if none"],
   "unrequested_changes": ["ON AN EDIT ONLY: anything that differs from the
@@ -120,7 +128,7 @@ Return ONLY this JSON, no prose:
   "hard_fails": ["R30-product|R30-logo|R30-text|R30-anatomy|R30-physics|
                   R30-scale|R30-chaos|R30-ui|R30-background|R30-stock|
                   R30-function|R30-overload|R40-texture|R40-ghosting|
-                  R41-drift|R41-halo|R48-fake-ui"],
+                  R41-drift|R41-halo|R48-fake-ui|R56-type-break|R57-likeness"],
   "score": {"hierarchy":0-2, "product":0-2, "realism":0-2, "typography":0-2,
             "copy":0-2, "color":0-2, "space":0-2, "logo":0-2,
             "thumbnail":0-2, "idea":0-2},
@@ -130,6 +138,9 @@ Return ONLY this JSON, no prose:
 
 **Reading the result:**
 - Any entry in `hard_fails` → regenerate. Do not retouch.
+- `diacritics_intact: false` or broken 3D/depth lettering in `typography_craft_issues` → **`R56-type-break`**. Increase vertical line spacing, reduce occlusion below 20%, simplify 3D extrusion depth and regenerate ([`graphic-craft-3d-and-fidelity.md`](graphic-craft-3d-and-fidelity.md) §1–§2).
+- `presenter_likeness_matches_reference: false` or waxy skin/face drift in `presenter_issues_observed` → **`R57-likeness`**. Re-anchor the presenter reference with the full facial preservation block and neutral studio skin lighting ([`graphic-craft-3d-and-fidelity.md`](graphic-craft-3d-and-fidelity.md) §5).
+- `graphic_effects_coherence: false` → light direction disagrees between 3D type, floating items and hero subject, or effects look pasted on. Unify to one key light + grounded shadow ([`graphic-craft-3d-and-fidelity.md`](graphic-craft-3d-and-fidelity.md) §3).
 - `texture_artifacts` non-empty → **`R40-texture`**. Bound the detail and regenerate ([`artifact-control.md`](artifact-control.md) §3); repair locally only for a single small anomaly, never across a surface.
 - `unbriefed_elements` non-empty → **`R40-ghosting`**. The prompt is not the bug — you generated this in a session that had already produced an image. Regenerate in a fresh one ([`artifact-control.md`](artifact-control.md) §5).
 - `unrequested_changes` non-empty on an edit → **`R41-drift`**. The `PRESERVE` slot was missing or too thin. Re-edit with the preservation block for that subject; do not accept the drift because the result looks good ([`artifact-control.md`](artifact-control.md) §8).
@@ -233,3 +244,20 @@ redo      any hard fail · score <12 · reads_as_ai_generated
 fix       score 12–17 → lowest criteria first, re-score
 batch     contact sheet · per-image scores · series consistency · archetype diversity
 ```
+
+---
+
+## 7 · Mandatory always-on audit block (`R58`)
+
+**Never skip the audit.** After every generation — whether a single ad or a batch — output this compact audit card before declaring the creative ready. If any Hard Fail triggers or the score is below 16/20, execute the one-decision fix loop and re-audit before shipping.
+
+```text
+AUDIT (R58) — [ad name / placement]
+1. TEXT & TYPOGRAPHY : transcribed verbatim ["..."] · diacritics OK/FAIL · kerning/3D/occlusion OK/FAIL · contrast ≥4.5:1
+2. FIDELITY          : product 1:1 OK/FAIL/n/a · presenter likeness & skin OK/FAIL/n/a · logo OK/FAIL/n/a
+3. EFFECTS & PHYSICS : unified light OK/FAIL · shadows/Z-depth OK/FAIL · zero halo/slop OK/FAIL
+4. THUMBNAIL & SAFE  : 1st → 2nd → 3rd at 150px · 8% margins / 9:16 chrome clear OK/FAIL
+5. HARD FAILS        : none (or list IDs: R30-*, R40-*, R41-*, R48-fake-ui, R56-type-break, R57-likeness)
+6. SCORE & VERDICT   : [X]/20 — SHIP | FIX ONE DECISION: [exact single change for next render]
+```
+

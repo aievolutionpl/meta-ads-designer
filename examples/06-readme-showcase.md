@@ -27,10 +27,6 @@ Below each portrait on the white board, simple tiny labels "01 / FOOD", "02 / CU
 
 The bolder cover reinterprets the same fictional concepts with chartreuse, cobalt, red and larger type. It illustrates a different art direction rather than a measured improvement. Both boards were generated as complete presentation images, so their miniatures are not separately validated production assets.
 
-```text
-undefined
-```
-
 [Bold README cover](../assets/meta-ads-designer-bold.png)
 
 
