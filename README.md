@@ -1,97 +1,84 @@
-![Meta Ads Designer — pomysł → prompt → reklamy](assets/showcase/hero-main.jpg)
+![Meta Ads Designer v6.8 — profesjonalne reklamy social media: typografia 3D, floating, wierność produktu i prezentera, obowiązkowy audyt](assets/showcase/hero-pro-showcase.jpg)
 
 # Meta Ads Designer
 
-### Od briefu do reklamy z wyraźnym pomysłem.
+### Od briefu do reklamy jak od profesjonalnego grafika — z obowiązkowym audytem.
 
-Skill dla agentów AI, który pomaga dobierać **kompozycję, typografię, kolor i kierunek wizualny**, a następnie zapisywać te decyzje w precyzyjnych promptach do generowania obrazów.
+Skill dla agentów AI, który zamienia brief w **reklamy social media o jakości topowego studia graficznego**: z precyzyjną typografią i polskimi znakami, rzeźbionymi napisami 3D, kompozycjami floating, świadomymi efektami graficznymi, wiernym odwzorowaniem produktu lub twarzy prezentera — oraz **obowiązkowym audytem każdej kreacji przed oddaniem**.
 
 [English](README.en.md) · [Instrukcja skilla](SKILL.md) · [Szybki start](#szybki-start) · [Przykłady](examples/README.md)
 
-![Version](https://img.shields.io/badge/version-6.7.0-222222)
+![Version](https://img.shields.io/badge/version-6.8.0-222222)
 ![License](https://img.shields.io/badge/license-MIT-222222)
 ![Model independent](https://img.shields.io/badge/prompts-model_independent-222222)
 [![CI](https://github.com/aievolutionpl/meta-ads-designer/actions/workflows/ci.yml/badge.svg)](https://github.com/aievolutionpl/meta-ads-designer/actions/workflows/ci.yml)
 
 ## Co robi ten skill
 
-Pomaga agentowi odpowiedzieć na pytania, które decydują o wyglądzie reklamy: co widz ma zrozumieć, na co spojrzy najpierw, jak ułożyć tekst i kiedy wybrać fotografię, ilustrację albo plakat typograficzny.
+Pomaga agentowi myśleć i projektować jak **senior art director i grafik reklamowy**: ustala jedną główną myśl, dobiera jeden z **41 języków wizualnych**, precyzyjnie ustawia typografię (płaską lub 3D), warstwowanie głębi (floating, depth-sandwich, high-speed splash), światło studyjne i wierność referencji produktu lub prezentera — a po generacji **zawsze przeprowadza rygorystyczny audyt (R58)** i poprawia błędy przed dostarczeniem.
 
-Działa przy tworzeniu reklam social media, flyerów, posterów, fotografii produktowej i koncepcji kampanii. Możesz zamówić sam prompt lub użyć go razem z narzędziem generowania obrazów. Wiedza projektowa jest niezależna od modelu.
+Działa przy tworzeniu reklam Meta/Instagram/TikTok, posterów, kreacji personal-brand, packshotów produktowych i całych kampanii. Wiedza projektowa jest niezależna od modelu obrazu.
 
 ## Zobacz, skąd bierze się efekt
 
-| Brief | Decyzja projektowa | Co pokazuje grafika |
+Plansza powyżej prezentuje cztery różne kierunki graficzne wygenerowane i zweryfikowane dwurundowym audytem `R58` ([pełny opis i prompty](examples/10-graphic-craft-3d-and-presenter.md)):
+
+| Reklama | Język wizualny (Atlas 2026) | Co decyduje o jakości jak od profesjonalnego grafika |
 |---|---|---|
-| Kawiarnia: zachęcić do spokojnego śniadania | Bliski kadr, naturalne światło, krótki nagłówek szeryfowy | Jeden apetyczny produkt i czytelny rytm obrazu oraz tekstu |
-| Wydarzenie muzyczne: zwrócić uwagę na nazwę | Nazwa jako dominanta, skondensowany krój, mocny kontrast | Flyer, który działa bez zdjęcia |
-| Ceramika: pokazać formę przedmiotu | Duża sylwetka, stonowana paleta, kierunkowy cień | Materiał i kształt prowadzą kompozycję |
+| **01 · Napój („PEŁNA MOC”)** | `37` Typografia 3D + `38` Floating studio levitation | Lewitująca puszka w 3 planach głębi, świeże limonki i krople, rzeźbione napisy 3D z fazowaniem i jednym kierunkiem światła + czyste polskie „Ł” i płaski przycisk CTA |
+| **02 · Personal brand („SKALUJ REKLAMY”)** | `39` Presenter-led graphic hero | Realistyczna faktura skóry, wierna geometria twarzy (`R57`), neutralne światło na twarzy + chłodny rim light na ramionach, zero obwódki po wycięciu i wielki nagłówek schowany za sylwetką |
+| **03 · Słuchawki („CZYSTY DŹWIĘK”)** | `40` Depth-sandwich product poster | Produkt wysunięty przed masywną żółtą typografię 3D, miękki cień rzucany na litery, bezpieczny odstęp dla „Ź” i „Ę” oraz jedna konkretna pigułka specyfikacji (`40 H`) |
+| **04 · Serum („BLASK W 7 DNI”)** | `41` High-speed motion freeze & splash | Zamrożony rozbryzg złotego płynu podświetlony od tyłu (1/4000s), ostra butelka z matowego szkła i spokojna górna strefa pod szeryfowy nagłówek |
 
-Każda kreacja ma własny język wizualny. Łączy je hierarchia i świadomy dobór elementów.
-
-Ten sam zestaw pomysłów można rozwinąć w spokojniejszym kierunku editorial:
+Ten sam skill równie pewnie prowadzi spokojniejszy kierunek editorial, bez zbędnych efektów:
 
 ![Wariant editorial: naturalne światło, spokojniejsze kolory i czytelna hierarchia](assets/meta-ads-designer-editorial.png)
 
-*Druga plansza demonstracyjna. Zmienia się charakter art direction, a nie zakres możliwości skilla.*
+*Druga plansza demonstracyjna (kierunek editorial). Skill dobiera styl do marki i briefu — od mocnej grafiki 3D i floatingu po minimalistyczny editorial.*
 
 ### Anti-slop w praktyce: przed vs po
 
-| Wymiar | Domyślny prompt AI (przed) | Meta Ads Designer (po) |
+| Wymiar | Domyślny prompt AI (przed) | Meta Ads Designer 6.8 (po) |
 |---|---|---|
-| **Copy i dowód** | „Najlepsza kawa w mieście! 🔥 Sprawdź [BRAND] — rewolucja smaku!” *(copy slop, placeholder — blokowane przez `prompt_lint.py`)* | Dokładny, krótki nagłówek w cudzysłowie: „Croissant, który chrupie jeszcze ciepły.” + jawny zakaz `no other text` |
-| **Kompozycja i format** | Brak proporcji kadru, przeładowane tło, nakładające się elementy UI | 4:5 (1440×1800), jeden punkt centralny, czysta przestrzeń pod tekst i marginesy bezpieczne 8% |
-| **Wierność produktu** | Model wymyśla generyczny kubek i losowe logo | Referencja produktu prowadzi jego formę, światło i materiał; zero zmyślonych cen i promocji |
-| **Walidacja** | „Wygląda nieźle” na oko | `scripts/prompt_lint.py` przed generacją + `scripts/qa.py` (kontrast, strefy bezpieczne, test miniatury) po renderze |
+| **Copy i typografia** | „Najlepsza kawa w mieście! 🔥”, brak kroju, ucięte polskie znaki *(blokowane przez `prompt_lint.py`)* | Nazwany krój lub wykończenie 3D, konkretny nagłówek w cudzysłowie z polskimi znakami (`Ł`, `Ź`, `Ę`, `Ó`) + jawny zakaz `no other text` |
+| **Efekty i głębia** | Losowe neonowe poświaty, iskierki, płaski naklejony packshot | Świadomy floating w 3 planach głębi, spójny kierunek światła studyjnego, uziemione cienie, high-speed splash i kontrolowany rim light (`R56`) |
+| **Produkt i twarz prezentera** | Zmyślony kształt produktu, plastikowa twarz z AI | Blokada wierności 1:1 dla produktu (`R03`) oraz geometrii twarzy, porów skóry i czystej krawędzi bez halo dla prezentera (`R57`) |
+| **Weryfikacja** | „Wygląda nieźle” na oko | **Obowiązkowy audyt `R58`** przed i po generacji: `prompt_lint.py` + transkrypcja tekstu, kontrola wierności 100%, test miniatury, ocena `/20` i pętla poprawek |
 
-## Nowość w 6.0: research, pytania i generacja AI
+## Nowość w 6.8: warsztat profesjonalnego grafika i obowiązkowy audyt
 
-- **Zawsze generacja AI od zera.** Każda finalna reklama powstaje w modelu obrazu (API, Codex albo narzędzie hosta), razem z nagłówkiem i układem. Żadnego składania grafik w HTML czy kodzie (R50).
-- **Najpierw research, potem pytania.** Agent sprawdza stronę marki, Meta Ad Library, konkurencję i opinie, a potem zadaje 3–6 trafnych pytań naraz, z domyślną odpowiedzią przy każdym. Dopiero z notatki decyzyjnej pisze prompty (R51).
-- **Analiza po generacji.** Agent przepisuje każde słowo z obrazu, sprawdza wierność produktu i logo, robi test miniatury i zmienia jedną decyzję na iterację.
+- **`R56` · Warsztat graficzny: typografia 3D, floating i świadome efekty.** Osobny przewodnik [graphic-craft-3d-and-fidelity.md](references/graphic-craft-3d-and-fidelity.md) opisuje precyzyjny kerning i ochronę polskich znaków, pięć studyjnych materiałów napisów 3D (matowy blok, szczotkowany chrom, nadmuchiwany winyl, fazowane szkło akrylowe, warstwowa wycinanka), kompozycje floating w 3 planach głębi oraz wyraźną granicę między efektem studyjnym a AI-slopem.
+- **`R57` · Wierność produktu i twarzy prezentera.** Twarda blokada referencji produktu (kształt, proporcje, etykieta, materiał) oraz portretu prezentera/eksperta (rysy twarzy, naturalna skóra z porami, neutralne światło kluczowe na skórze, chłodny rim light na sylwetce, zero obwódki „cutout halo”).
+- **`R58` · Zawsze rób audyt.** Żadna kreacja nie wychodzi bez audytu: pre-flight promptu (`scripts/prompt_lint.py` sprawdza teraz także ogólnikowe „modern sans-serif” pod `R17`), a po generacji obowiązkowy 6-punktowy raport audytowy (transkrypcja + diakrytyki, wierność produktu/prezentera, fizyka efektów i światła, test miniatury 150px, hard faile `R56-type-break` / `R57-likeness`, ocena `/20` i automatyczna pętla poprawek poniżej 16/20).
+- **Pięć nowych stylów graficznych (37–41)** w [Atlasie stylów 2026](references/style-atlas-2026.md): *Sculpted 3D type hero (37)*, *Floating studio levitation (38)*, *Presenter-led graphic hero (39)*, *Depth-sandwich product poster (40)* oraz *High-speed motion freeze & splash (41)* — łącznie **41 języków wizualnych**.
+- **Nowe przykłady z pełnym audytem:** [10-graphic-craft-3d-and-presenter.md](examples/10-graphic-craft-3d-and-presenter.md) i gotowe prompty [graphic-craft-3d-and-presenter.txt](examples/prompts/graphic-craft-3d-and-presenter.txt).
 
-### Warstwa 2026
+### Fundamenty z wersji 6.0–6.7
 
-Skill wie teraz, jak wyglądają aktualne reklamy Meta i dlaczego pewne struktury przekonują:
-
-- **Atlas stylów 2026** — 36 języków wizualnych: od plakatu z wielką typografią i edytorialu z fleszem, przez natywne notatki, banery performance ze stickerem, po taktylny zin. Każdy ma typografię, kolor, sygnaturowy detal, fragment promptu i typowy błąd.
-- **Formaty statyczne** — piętnaście szkieletów perswazji (stat drop, stos recenzji, produkt z calloutami, porównanie, offer stack…). Format jest dostępny tylko wtedy, gdy istnieje jego dowód.
-- **Fakty platformy 2026** — ujednolicona strefa bezpieczna Reels/Stories (14% góra, 35% dół), eksport 4:5 w 1440×1800, rozszerzanie obrazu i generowane tła w Advantage+, etykiety „AI info” oraz grupowanie niemal identycznych reklam przez Andromedę.
-- **Cztery nowe reguły, R45–R48** — jeden język wizualny na reklamę, format wynika z dowodu, różnorodność daje zasięg, projekt pod system placementów 2026.
-
-### Nowość w 6.6: odświeżenie październik 2026
-
-- **Co jest teraz trendy** — dowód procesu zamiast gładkiego połysku, kolor „baza + jeden akcent”, typografia dotykająca dwóch krawędzi kadru, skanowana (nie symulowana) tekstura, powrót kolażu i surrealistycznego humoru.
-- **Trzy nowe style, 27–29** — dowód procesu (z paskiem pochodzenia), kolaż z wycinanek, stykówka z zaznaczeniem. Budowane tylko z prawdziwych materiałów marki.
-- **R53 · Sprawdź sygnał, zanim go pożyczysz** — jeśli trzech konkurentów w Ad Library używa danego motywu, motyw jest zużyty. Na październik 2026: szeryf na kremowym tle (styl firm AI), dithering, ASCII, piksele, scanlines, nakładki ziarna i rastra.
-- **R54 · Projektuj pod remiks maszynowy** — Advantage+ rozszerza kadr, przepisuje tekst i robi wideo ze statyki. Warstwy, ważne elementy w centrum, pierwsza klatka, która działa bez ruchu.
-- **R55 · Wygenerowany obraz nie udaje dowodu** — żadnych wygenerowanych klientów, pracowników, „zza kulis” czy przed/po jako prawdy. Oznaczanie zgodnie z art. 50 AI Act (od 2 sierpnia 2026) i log generacji przy każdej reklamie.
-- **Linter promptów** — `scripts/prompt_lint.py` łapie placeholdery, brak „no other text”, copy slop, fałszywe UI i zużyte trendy, zanim wydasz kredyty na generację.
-
-### Nowość w 6.7: meble, lifestyle i kreacje 3D
-
-[Style 30–36](references/style-atlas-2026.md) obejmują zdjęcie wnętrza z panelem i CTA, jasny kadr architektoniczny, falujący nagłówek z człowiekiem, ciemne wnętrze z odręcznym akcentem, packshot z etykietami cech, produkt wychodzący z ramki posta i usługę pokazaną przez obrys urządzenia. Agent dobiera styl do celu, np. panel do przejścia na kartę produktu, a etykiety do pokazania konkretnych detali. Zdjęcie produktu określa jego wygląd, a inspiracja kieruje układem reklamy.
-
-[Gotowe przykłady promptów](examples/prompts/retail-lifestyle-and-social.txt).
+- **Zawsze generacja AI od zera (`R50`) + najpierw research i pytania (`R51`).** Agent bada stronę marki, Meta Ad Library, konkurencję i opinie, zadaje 3–6 trafnych pytań naraz z domyślnymi odpowiedziami i generuje finalną reklamę razem z typografią i układem.
+- **Słowa muszą sprzedawać (`R52`).** Test sprzedażowy na każdym nagłówku — konkretna korzyść i dowód zamiast pustych haseł nastrojowych.
+- **Atlas 41 stylów + 15 formatów perswazji (`R45`–`R48`).** Jeden spójny język wizualny na reklamę, format wynikający wyłącznie z realnego dowodu, strefy bezpieczne Reels/Stories (14% góra, 35% dół) i eksport 4:5 (1440×1800).
+- **Odporność na trendy i prawo UE (`R53`–`R55`).** Weryfikacja zużytych motywów w Ad Library, projektowanie pod remiks Advantage+ oraz zakaz udawania prawdziwych dowodów przez obrazy AI (zgodnie z art. 50 AI Act).
 
 ## Jak działa
 
 ```mermaid
 flowchart LR
-    A["Brief: odbiorca i oferta"] --> B["Jedna myśl reklamy"]
-    B --> C["Kompozycja, typografia, kolor"]
-    C --> D["Gotowy prompt"]
-    D --> E["Obraz i ocena wizualna"]
+    A["Brief i research"] --> B["Format + styl (1 z 41)"]
+    B --> C["Prompt + pre-flight lint"]
+    C --> D["Generacja AI"]
+    D --> E["Obowiązkowy audyt R58"]
+    E -->|"< 16/20 lub fail"| C
+    E -->|"≥ 16/20 · 0 faili"| F["Gotowa reklama"]
 ```
 
-1. **Research i pytania** — agent bada markę, Ad Library i konkurencję, zadaje 3–6 pytań i spisuje notatkę decyzyjną.
-2. **Brief** — agent ustala odbiorcę, prawdziwą ofertę, cel, format i dostępne materiały.
-3. **Pomysł** — wybiera, co pokaże korzyść: produkt, działanie, detal, sytuacja lub typografia.
-4. **Art direction** — wybiera format, na który pozwala dowód, i jeden język wizualny, a potem określa dominantę, kolejność czytania, przestrzeń na tekst, fonty i paletę.
-5. **Prompt** — zapisuje konkretną kompozycję, dokładne treści i ograniczenia.
-6. **Ocena** — sprawdza spójność promptu; po wygenerowaniu obrazu również czytelność, pisownię i zgodność z materiałami.
+1. **Research i pytania (`R51`)** — agent bada markę, Ad Library i konkurencję, zadaje 3–6 pytań i spisuje notatkę decyzyjną.
+2. **Format i styl (`R45`, `R46`)** — dobiera szkielet perswazji, na który pozwala dowód, oraz jeden z 41 języków wizualnych (w tym 3D, floating, prezenter, editorial, craft).
+3. **Warsztat i wierność (`R56`, `R57`)** — precyzuje typografię z polskimi znakami, głębię 3D/floating, wspólne światło studyjne i twardą blokadę referencji produktu lub twarzy prezentera.
+4. **Prompt + pre-flight (`R50`)** — zapisuje spójny prompt z dokładnymi cytatami i odpala `scripts/prompt_lint.py`.
+5. **Obowiązkowy audyt i pętla poprawek (`R58`)** — po generacji agent zawsze transkrybuje tekst, sprawdza wierność w 100%, ocenia efekty, test miniatury i punktuje `/20`. Przy błędzie zmienia jedną decyzję i generuje ponownie aż do pełnego PASS.
 
-Jeśli prosisz tylko o prompt, praca kończy się na jego sprawdzeniu. Agent nie ocenia obrazu, którego nie widział.
+Jeśli prosisz tylko o prompt, praca kończy się audytem pre-flight promptu. Agent nigdy nie ocenia obrazu, którego nie widział.
 
 ## Szybki start
 
@@ -99,7 +86,7 @@ Jeśli prosisz tylko o prompt, praca kończy się na jego sprawdzeniu. Agent nie
 
 Wklej [core.md](core.md) jako instrukcję lub dodaj go jako materiał do rozmowy. Potem podaj krótki brief:
 
-> Przygotuj prompt do reklamy 4:5 mojej kawiarni. Odbiorcy: osoby szukające śniadania w okolicy. Załączam zdjęcie croissanta i logo. Cel: zachęcić do wizyty. Nagłówek: „Croissant, który chrupie jeszcze ciepły.” Dobierz kompozycję, typografię i kolor. Zachowaj wygląd produktu i logo. Nie dodawaj niepotwierdzonych cen ani promocji.
+> Zaprojektuj reklamę 4:5 na Instagram dla mojego napoju rzemieślniczego. Załączam zdjęcie puszki (zachowaj 1:1). Styl: floating + rzeźbiona typografia 3D. Nagłówek: „PEŁNA MOC”, przycisk: „ZAMÓW TERAZ”. Zadbaj o polskie „Ł”, spójne światło studyjne i przeprowadź pełny audyt R58 przed oddaniem.
 
 ### Jako skill dla agenta
 
@@ -111,18 +98,13 @@ git clone https://github.com/aievolutionpl/meta-ads-designer.git
 
 Instrukcją wejściową jest [SKILL.md](SKILL.md). Szczegóły dla poszczególnych hostów znajdziesz w [INSTALL.md](INSTALL.md).
 
-## Co pomaga ograniczyć AI-slop
+## Co pomaga wyeliminować AI-slop
 
-- **Jedna dominanta.** Produkt, nazwa wydarzenia lub oferta ma pierwszeństwo przed dekoracją.
-- **Typografia z rolą.** Konkretny krój, ciężar, szerokość, układ wierszy i hierarchia.
-- **Kolor wynikający z marki.** Palety i style są dobierane do briefu; nie ma jednego „premium looku” dla wszystkich.
-- **Prawdziwe materiały.** Referencje określają wygląd produktu, lokalu i identyfikacji.
-- **Treść bez zmyślonych faktów.** Żadnych fikcyjnych opinii, cen, terminów czy wyników.
-- **Korekta konkretnego problemu.** Agent poprawia kompozycję albo komunikat zamiast dopisywać „bardziej pięknie, cinematic, 8K”.
-
-## Tekst i logo w reklamie
-
-Cała reklama, łącznie z tekstem, powstaje w modelu AI. Skill pisze dokładne cytaty tekstu z polskimi znakami, podaje hierarchię i położenie, a logo i produkt przekazuje jako obrazy referencyjne. Po generacji agent przepisuje każde słowo z obrazu. Przy błędzie generuje ponownie albo robi celowaną edycję tym samym modelem, zamiast nakładać tekst kodem.
+- **Jedna dominanta i czytelna głębia.** Produkt, prezenter albo rzeźbiony nagłówek 3D prowadzi wzrok w sekundę.
+- **Typografia bez zgadywania.** Konkretny krój, ciężar, odstępy, materiał 3D i ochrona polskich diakrytyków (`ą ć ę ł ń ó ś ź ż`).
+- **Wierność produktu i twarzy (`R03`, `R57`).** Referencje to dokument techniczny — zero zniekształconych etykiet i zero plastikowych twarzy AI.
+- **Świadome efekty zamiast filtrów (`R56`).** Jeden kierunek światła, realne cienie i 3 plany głębi zamiast losowych neonów i iskierek.
+- **Zawsze audyt (`R58`).** Transkrypcja co do znaku, kontrola w 100% i test miniatury przed oddaniem każdej kreacji.
 
 ## Materiały w repozytorium
 
@@ -130,18 +112,18 @@ Cała reklama, łącznie z tekstem, powstaje w modelu AI. Skill pisze dokładne 
 |---|---|
 | [SKILL.md](SKILL.md) | Instrukcja agenta i dobór materiałów |
 | [core.md](core.md) | Samodzielna instrukcja do wklejenia w czacie |
+| [Graphic craft, 3D & fidelity](references/graphic-craft-3d-and-fidelity.md) | Typografia, napisy 3D, floating, efekty studyjne, wierność produktu i twarzy prezentera |
 | [Art direction](references/art-direction.md) | Od celu marketingowego do kompozycji i typografii |
-| [Prompt craft](references/prompt-craft.md) | Pisanie i sprawdzanie promptów |
-| [Research i pytania](references/discovery-and-research.md) | Research, pytania przed generacją, notatka decyzyjna, analiza wyników |
-| [Atlas stylów 2026](references/style-atlas-2026.md) | 36 języków wizualnych, odświeżenie październik 2026, zużyte trendy, czytanie plansz referencyjnych |
+| [Prompt craft](references/prompt-craft.md) | Pisanie i pre-flight audit promptów |
+| [Research i pytania](references/discovery-and-research.md) | Research, pytania przed generacją, notatka decyzyjna, obowiązkowy audyt wyników |
+| [Atlas stylów 2026](references/style-atlas-2026.md) | 41 języków wizualnych (w tym 37–41: 3D, floating, prezenter, depth-sandwich, splash) |
 | [Formaty statyczne](references/static-ad-formats.md) | Szkielety perswazji, dowód, lejek i dopasowanie do branży |
-| [Przykłady promptów](examples/05-model-independent-directions.md) | Flyer, gastronomia i usługa lokalna |
-| [Kierunki 2026](examples/07-2026-style-directions.md) | Briefy „format + styl” i zestaw kampanii pod Andromedę |
-| [Visual Advertising Engine](visual-advertising-engine.md) | Kanoniczne reguły R01–R55 |
+| [Visual Advertising Engine](visual-advertising-engine.md) | Kanoniczne reguły R01–R58 |
+| [QA gate](references/qa-gate.md) | Linter promptów (`scripts/prompt_lint.py`), 3 warstwy QA i karta audytu `R58` |
+| [Przykłady 3D, floating & prezenter](examples/10-graphic-craft-3d-and-presenter.md) | Cztery profesjonalne briefy, gotowe prompty i realny dwurundowy audyt `R58` |
 | [Layout system](references/layout-system.md) | Punkty wyjścia dla siatki, marginesów i skali tekstu |
 | [Diagnostyka kreacji](references/creative-diagnostics.md) | Z eksportu Ads Managera do kolejnego briefu (`scripts/creative_diagnostics.py`) |
 | [Platformy](references/platform-compliance.md) | Strefy bezpieczne, limity tekstu, remiks Advantage+, etykiety AI, AI Act |
-| [QA gate](references/qa-gate.md) | Linter promptów (`scripts/prompt_lint.py`) i ocena rzeczywiście wygenerowanych obrazów |
 | [Pozostałe przykłady](examples/README.md) | Briefy, prompty i omówienie decyzji |
 
 ## Weryfikacja i rozwój
@@ -155,7 +137,7 @@ python scripts/test_prompt_lint.py
 python scripts/prompt_lint.py examples/prompts/*.txt
 ```
 
-Kontrole dokumentacji sprawdzają linki, odwołania do reguł i wersje. Skrypt QA bada wybrane cechy techniczne obrazu; ocenę kompozycji, wiarygodności i zgodności z briefem trzeba wykonać osobno. Wyniki kampanii wymagają pomiaru po publikacji.
+Kontrole dokumentacji sprawdzają linki (w tym grafiki), odwołania do reguł, wersje (`SKILL.md`, `plugin.json`, `README`, `CHANGELOG`) i strukturę frontmatter. Skrypt QA bada wybrane cechy techniczne obrazu; pełny audyt kompozycji, pisowni i wierności wymaga kroku wizyjnego `R58`.
 
 Zasady współpracy: [CONTRIBUTING.md](CONTRIBUTING.md). Historia zmian: [CHANGELOG.md](CHANGELOG.md).
 

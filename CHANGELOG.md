@@ -4,6 +4,28 @@ All notable changes to Meta Ads Designer. Versions follow [SemVer](https://semve
 
 ---
 
+## [6.8.0] · 2026-12-09
+
+Commercial graphic craft upgrade: precision typography, sculpted 3D lettering, floating studio depth, exact product & presenter face fidelity, mandatory always-on audit, and a brand-new README showcase.
+
+### Added
+- **`R56` Graphic designer craft (3D typography, floating depth & deliberate effects):** precision kerning/alignment, Polish & European diacritic breathing room (`ą ć ę ł ń ó ś ź ż`), sculpted 3D lettering finishes (extruded matte block, brushed chrome, inflated vinyl, bevelled acrylic), depth-layered type occlusion budget (≤ 15–20%), 3-plane floating choreography and deliberate commercial effects unified by one shared light direction. Adds hard-fail ID `R56-type-break`.
+- **`R57` Presenter & product likeness fidelity:** locks 1:1 product geometry, finish and labels alongside strict facial likeness preservation for real presenters/founders (bone structure, eye spacing, hairline, natural skin pores, neutral face key light, crisp edge rim separation and zero cutout halo). Adds hard-fail ID `R57-likeness`.
+- **`R58` Always audit before delivery:** enforces a mandatory two-stage audit (pre-generation linter + post-generation 6-point structured audit card with verbatim transcription, diacritic verification, likeness/product check, effects physics, thumbnail test and one-decision fix loop below 16/20).
+- **`references/graphic-craft-3d-and-fidelity.md`:** complete studio craft reference for typography, 3D lettering materials, 3-plane floating compositions, effects vs AI slop, product lighting elevation and presenter integration.
+- **Five new commercial graphic dialects (styles 37–41)** in `references/style-atlas-2026.md`: Sculpted 3D type hero (37), Floating studio levitation (38), Presenter-led graphic hero (39), Depth-sandwich dynamic product poster (40), and High-speed motion freeze & splash (41) — bringing the atlas to 41 visual languages.
+- **`examples/10-graphic-craft-3d-and-presenter.md`** and **`examples/prompts/graphic-craft-3d-and-presenter.txt`**: four worked commercial graphic briefs with ready-to-lint prompts and a real two-round R58 audit walkthrough.
+- **New README hero showcase (`assets/showcase/hero-pro-showcase.jpg`):** four agency-grade 4:5 social media ads demonstrating 3D typography, floating depth, presenter likeness, depth-sandwich product hero and high-speed splash (audited across two rounds under R58).
+
+### Changed
+- **`references/qa-gate.md`:** expanded Layer 2 vision JSON with `diacritics_intact`, `typography_craft_issues`, `presenter_likeness_matches_reference`, `presenter_issues_observed` and `graphic_effects_coherence`; added §7 Mandatory Always-On Audit Block (`R58`).
+- **`scripts/prompt_lint.py` & `scripts/test_prompt_lint.py`:** added `R17` vague-typography warning (`modern sans-serif`, `clean font`, etc.) and updated `R05` exception wording to include styles 37–41.
+- **`scripts/check_docs.py`:** extended link checker to verify `.jpg`/`.jpeg`/`.webp` image links and check `.claude-plugin/plugin.json` version parity against `SKILL.md`.
+- **`SKILL.md`, `core.md`, `design-rules.md`, `references/discovery-and-research.md`, `references/prompt-craft.md`, `references/anti-slop-registry.md`, `README.md`, `README.en.md`, `examples/README.md`, `.claude-plugin/plugin.json`.**
+
+### Fixed
+- Removed a stray `undefined` code block in `examples/06-readme-showcase.md`.
+
 ## [6.7.0] · 2026-11-10
 
 ### Added

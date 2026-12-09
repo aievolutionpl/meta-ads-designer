@@ -26,18 +26,22 @@ If the request is prompt-only, return the ready-to-paste prompt with a short pro
 
 **This is the default (R50):** the model renders the complete ad, text included. Describe type by class, weight, width, case and position ("heavy condensed grotesk, all caps, upper left, two lines"). Font names state intent only.
 
-**Graphic/type-led composition:** the headline itself may be the hero. Specify the grid, the words, the weight contrast and the one supporting device, and let the model render the whole poster.
+**Graphic/type-led & 3D lettering composition:** the headline itself may be the hero. Specify the grid, the words, the weight contrast or 3D material finish (extruded matte block, brushed chrome, inflated vinyl, bevelled acrylic), unified key-light direction, diacritic breathing room and ≤ 15–20% depth occlusion when layered behind a product or presenter ([graphic craft](graphic-craft-3d-and-fidelity.md) §1–§2).
+
+**Floating & studio effects composition:** specify three explicit Z-planes (soft foreground accent → tack-sharp hero → clean backdrop with distant ground shadow) and one shared light direction so floating products or splashes look studio-shot, not pasted ([graphic craft](graphic-craft-3d-and-fidelity.md) §3).
 
 **Text-free image plus separate typesetting** exists only when the user explicitly asks for it. Otherwise fix text errors with a regeneration or a targeted model edit.
 
-## 3 · Prompt preflight
+## 3 · Prompt preflight (mandatory pre-generation audit, R58)
 
-Check before sending:
+Run `python scripts/prompt_lint.py` when shell tools are available and check before sending:
 - No unresolved placeholders in a final prompt.
 - One deliverable, one chosen visual direction and one message.
 - No unsupported offer facts or assets claimed as attached when absent.
+- Explicit preservation contract for every supplied product, logo or presenter reference (`R03`, `R57`).
+- Named typeface class/weight/width (never vague "modern sans-serif") and diacritic-safe line spacing.
 - Headline and support fit the declared number of lines.
-- Hero, copy and logo do not compete for the same region.
+- Hero, copy and logo do not compete for the same region (depth occlusion ≤ 20% only on intentional background type).
 - Instructions agree: not “no text” and “render headline”; not “flat poster” and “photographic depth”.
 - Constraints target this image, not every possible artifact.
 - No claim that named fonts, exact pixels, spelling or identity are guaranteed by prompting.

@@ -24,6 +24,8 @@ Additional prompt-only teaching cases: [model-independent directions](05-model-i
 
 [October 2026 craft styles](09-october-2026-craft-styles.md) works the 6.6.0 refresh: proof of process for a bakery, cut-paper collage for a drink and a contact sheet for a sock range, each with its decayed-cue check (R53), remix note (R54) and what must come from real material (R55). Prompts in [`prompts/craft-collage-styles.txt`](prompts/craft-collage-styles.txt), linted.
 
+[Commercial graphic craft, 3D & presenter fidelity](10-graphic-craft-3d-and-presenter.md) works the 6.8.0 studio craft layer (R56–R58, styles 37–41): sculpted 3D typography, floating studio levitation, presenter-led graphic hero with strict face likeness, depth-sandwich product poster and high-speed splash, complete with a real two-round R58 audit walkthrough. Ready-to-lint prompts in [`prompts/graphic-craft-3d-and-presenter.txt`](prompts/graphic-craft-3d-and-presenter.txt).
+
 ## How each case is structured
 
 ```

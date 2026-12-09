@@ -67,14 +67,14 @@ OUTPUT     : model · ratio(s) · number of variations per concept
 
 For a single quick ad, the note can be three lines. For a campaign, show it and wait for a yes before generating many images.
 
-## 4 · After generation: analyse, don't admire
+## 4 · After generation: mandatory audit, never skip (`R58`)
 
-For every image, report in this order:
-1. **Transcribe** every word visible in the image and compare it with the approved copy (spelling, diacritics).
-2. **Fidelity:** does the product, logo or venue match the reference?
-3. **Thumbnail test:** at phone size, what is seen first, second and third?
-4. **Idea:** can someone say what is advertised in one second?
-5. **Defects:** hands, physics, texture artifacts, invented text or UI ([qa-gate.md](qa-gate.md)).
-6. **Verdict and one change:** ship, or name the single decision the next generation changes (R41, R49).
+**Always run and report this audit for every generated image** before showing it as done (use the structured audit card in [`qa-gate.md`](qa-gate.md) §7):
+1. **Transcribe & typography craft:** read every visible word verbatim, compare with the approved copy (check every Polish/special diacritic `ą ć ę ł ń ó ś ź ż`), verify kerning, line breaks, 3D letter legibility, depth occlusion ≤ 20% and ≥ 4.5:1 contrast (`R56`).
+2. **Product & presenter fidelity:** compare at 100% against reference assets — exact product geometry/labels/colour (`R03`) and exact presenter face, bone structure, natural skin texture and clean hair/shoulder masking with zero cutout halo (`R57`).
+3. **Graphic effects & physics:** confirm one unified light direction across product/presenter/3D type/floating items, grounded shadows, clear Z-depth and zero AI slop (`R05`, `R56`).
+4. **Thumbnail test & safe margins:** at phone size (150px), what lands 1st, 2nd and 3rd? Verify 8% margins (and 9:16 top 14% / bottom 35% safe zones).
+5. **Defects & hard fails:** inspect at 100% for hands, physics, Voronoi/webbing texture, ghosting, fake UI, `R56-type-break` or `R57-likeness` ([`qa-gate.md`](qa-gate.md) §2).
+6. **Score, verdict & one-decision fix loop:** score out of 20. Ship only at **≥ 16/20 with zero hard fails**. Otherwise name the single highest-impact decision to fix, revise the prompt, regenerate or run a targeted model edit, and re-audit.
 
 Regenerate with a corrected prompt; do not fix a generated ad by drawing over it with code (R50).
